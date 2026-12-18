@@ -1,0 +1,65 @@
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void gabung(vector<int>& dat, int awa, int ten, int akh) {
+    vector<int> term;
+    int kir = awa;
+    int kan = ten + 1;
+
+    while (kir <= ten && kan <= akh) {
+        if (dat[kir] <= dat[kan]) {
+            term.push_back(dat[kir]);
+            kir++;
+        } else {
+            term.push_back(dat[kan]);
+            kan++;
+        }
+    }
+
+    while (kir <= ten) {
+        term.push_back(dat[kir]);
+        kir++;
+    }
+
+    while (kan <= akh) {
+        term.push_back(dat[kan]);
+        kan++;
+    }
+
+    for (int i = 0; i < (int)term.size(); i++) {
+        dat[awa + i] = term[i];
+    }
+}
+
+void urutkan(vector<int>& dat, int awa, int akh) {
+    if (awa >= akh) {
+        return;
+    }
+
+    int ten = awa + (akh - awa) / 2;
+    urutkan(dat, awa, ten);
+    urutkan(dat, ten + 1, akh);
+    gabung(dat, awa, ten, akh);
+}
+
+int main() {
+    int jum;
+    cout << "Masukkan jumlah angka: ";
+    cin >> jum;
+
+    vector<int> dat(jum);
+    cout << "Masukkan " << jum << " angka:" << endl;
+    for (int i = 0; i < jum; i++) {
+        cin >> dat[i];
+    }
+
+    urutkan(dat, 0, jum - 1);
+
+    cout << "Hasil setelah diurutkan: ";
+    for (int i = 0; i < jum; i++) {
+        cout << dat[i] << " ";
+    }
+    cout << endl;
+}
